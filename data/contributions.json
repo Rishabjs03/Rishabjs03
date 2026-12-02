@@ -1,23 +1,23 @@
 {
   "username": "Rishabjs03",
   "source": "github.com",
-  "generated_at": "2026-11-30T19:18:46Z",
+  "generated_at": "2026-12-02T02:40:27Z",
   "range": {
     "start": "2025-11-30",
-    "end": "2026-11-30"
+    "end": "2026-12-02"
   },
-  "total_contributions": 1851,
-  "active_days": 278,
-  "avg_per_active_day": 6.7,
+  "total_contributions": 1854,
+  "active_days": 280,
+  "avg_per_active_day": 6.6,
   "current_streak": {
-    "length": 66,
+    "length": 68,
     "start": "2026-09-25",
-    "end": "2026-11-29"
+    "end": "2026-12-01"
   },
   "longest_streak": {
-    "length": 66,
+    "length": 68,
     "start": "2026-09-25",
-    "end": "2026-11-29"
+    "end": "2026-12-01"
   },
   "best_day": {
     "date": "2026-02-14",
@@ -74,7 +74,11 @@
     },
     {
       "month": "2026-11",
-      "total": 156
+      "total": 157
+    },
+    {
+      "month": "2026-12",
+      "total": 2
     }
   ],
   "days": [
@@ -1540,6 +1544,14 @@
     },
     {
       "date": "2026-11-30",
+      "count": 1
+    },
+    {
+      "date": "2026-12-01",
+      "count": 2
+    },
+    {
+      "date": "2026-12-02",
       "count": 0
     }
   ]
