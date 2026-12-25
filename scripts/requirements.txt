@@ -1,2 +1,4 @@
 requests==2.32.3
 beautifulsoup4==4.12.3
+fonttools==4.69.1
+uharfbuzz==0.57.0

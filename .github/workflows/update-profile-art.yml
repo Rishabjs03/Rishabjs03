@@ -1,9 +1,9 @@
 name: Update profile art
 
-# Refreshes contrib-heatmap.svg from real contribution data.
+# Rebuilds the activity section (assets/activity-*.svg) from real contribution data.
 # Runs daily, on every push to main, and on demand (Actions tab -> Run workflow).
-# wordmark.svg and info-card.svg are static: regenerate them locally after
-# editing scripts/make_wordmark_svg.py or scripts/make_info_card.py.
+# Everything else in assets/ is static: run `python scripts/build.py` locally
+# after editing the copy at the top of scripts/build.py.
 
 "on":
   schedule:
@@ -35,11 +35,16 @@ jobs:
       - name: Fetch contribution data (public, no token)
         run: python scripts/fetch_contributions.py
 
-      - name: Render animated contribution graph
-        run: python scripts/render_heatmap_svg.py
+      - name: Build the activity section
+        run: python scripts/build.py activity
 
-      - name: Commit refreshed art
+      # The pre-redesign graph lived at the repo root. Safe to delete this step
+      # once that file is gone.
+      - name: Remove the old contribution graph
+        run: git rm -q --ignore-unmatch contrib-heatmap.svg
+
+      - name: Commit refreshed activity
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg"
+          commit_message: "chore: refresh activity [skip ci]"
+          file_pattern: "data/contributions.json assets/activity-*.svg"
