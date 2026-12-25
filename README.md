@@ -7,7 +7,7 @@
     activity              rebuilt every day by .github/workflows/update-profile-art.yml
 -->
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="860" alt="Rishab Agarwal — AI Engineer &amp; Full Stack Developer"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg"><img src="./assets/header-light.svg" width="860" alt="Rishab Agarwal, AI Engineer &amp; Full Stack Developer"></picture>
 
 <p>
 <a href="https://rishabjs.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/link-site-dark.svg"><img src="./assets/link-site-light.svg" height="36" alt="rishabjs.xyz"></picture></a>&nbsp;
@@ -17,19 +17,15 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-dark.svg"><img src="./assets/plate-light.svg" width="860" alt="Rishab on a mountain trail with both arms spread wide, mountains and cloud behind — a photograph printed entirely in text characters."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/plate-dark.svg"><img src="./assets/plate-light.svg" width="860" alt="Rishab on a mountain trail with both arms spread wide, mountains behind. A photograph printed entirely in text characters."></picture>
 
 <br>
 
-**AI Engineer &amp; Full Stack Developer** building AI-powered products, intelligent automation systems, and scalable web platforms.
-
-I work with modern AI models, agentic architectures, APIs, and full stack technologies to turn ideas into efficient, real-world solutions.
-
-Driven by the intersection of AI, engineering, and product design — crafting experiences that are not only functional, but intuitive and impactful.
+**I take AI products from idea to production.** I design the agent architecture, build the backend and the interface, and ship the whole thing.
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg"><img src="./assets/profile-light.svg" width="860" alt="Now: AI Engineer at Array Education, building an end-to-end AI Video Studio for career content. Previously: NAWKOUT, an AI-powered CEO CRM from concept to production; AskGuru.ai, chatbot architecture and UI/UX. Building: Gemini-Supermemory and MacClaw. Focus: agentic systems, AI products, web platforms. Beside it, a portrait of Rishab in a conical hat painted with a red butterfly, printed in text characters."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg"><img src="./assets/profile-light.svg" width="860" alt="Now: AI Engineer at Array Education, building an end-to-end AI video studio for career content. Previously: NAWKOUT, an AI-powered CEO CRM taken from concept to production; AskGuru.ai, chatbot architecture and UI/UX. Building: Gemini-Supermemory and MacClaw. Focus: agentic systems, AI products, web platforms. Beside it, a portrait of Rishab in a conical hat painted with a red butterfly, printed in text characters."></picture>
 
 <br>
 
@@ -37,6 +33,4 @@ Driven by the intersection of AI, engineering, and product design — crafting e
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity-light.svg" width="860" alt="GitHub activity over the last year: total contributions, active days, current and longest streak, best day, and a calendar of daily contributions. Updated daily."></picture>
-
-<sub>Set in Geist. Both portraits are my own photographs, printed in characters. Activity updates daily.</sub>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/activity-dark.svg"><img src="./assets/activity-light.svg" width="860" alt="GitHub activity over the last 12 months: total contributions, active days, current and longest streak, best day, and a calendar of daily contributions."></picture>

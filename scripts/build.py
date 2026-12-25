@@ -31,9 +31,9 @@ LINKS = [
 
 # (label, [(title, detail, meta)])
 PROFILE = [
-    ("Now", [("AI Engineer, Array Education", "End-to-end AI Video Studio for career content", "2026 —")]),
-    ("Previously", [("NAWKOUT", "AI-powered CEO CRM, concept → production", ""),
-                    ("AskGuru.ai", "Chatbot architecture + UI/UX", "")]),
+    ("Now", [("AI Engineer, Array Education", "End-to-end AI video studio for career content", "Since 2026")]),
+    ("Previously", [("NAWKOUT", "AI-powered CEO CRM, taken from concept to production", ""),
+                    ("AskGuru.ai", "Chatbot architecture and UI/UX", "")]),
     ("Building", [("Gemini-Supermemory, MacClaw", "", "")]),
     ("Focus", [("Agentic systems, AI products, web platforms", "", "")]),
 ]
@@ -99,14 +99,9 @@ def links(theme):
 
 def plate(theme):
     grid = load_grid("plate")
-    count = grid["cols"] * grid["rows"]
     doc = Doc(W, 10, theme, "A photograph of Rishab standing on a mountain trail with both arms spread wide, "
-                            f"mountains and cloud behind, printed entirely in {count:,} text characters.")
-    h = characters(doc, grid, 0, 0, W, resolve=1.1)
-    doc.rule(round(h + 12))
-    doc.label_(f"Fig. 1 — Printed in {count:,} characters", 0, h + 36)
-    doc.label_(f'{grid["cols"]} × {grid["rows"]}', W, h + 36, "end")
-    doc.h = round(h + 50)
+                            "mountains behind, printed entirely in text characters.")
+    doc.h = round(characters(doc, grid, 0, 0, W, resolve=1.1) + 4)
     return {"plate": doc}
 
 
@@ -142,8 +137,7 @@ def profile(theme):
     pw = 2 * COL - 44
     px = W - pw
     ph = characters(doc, grid, px, pad, pw, resolve=0.9)
-    doc.label_(f'Fig. 2 — {grid["cols"] * grid["rows"]:,} characters', px, pad + ph + 26)
-    doc.h = round(max(left_h, pad + ph + 40))
+    doc.h = round(max(left_h, pad + ph + 12))
     return {"profile": doc}
 
 
@@ -170,12 +164,12 @@ def activity(theme):
     total, active = data["total_contributions"], data["active_days"]
     cur, longest, best = data["current_streak"]["length"], data["longest_streak"]["length"], data["best_day"]
     doc = Doc(W, 10, theme,
-              f'GitHub activity, {day(data["range"]["start"])} to {day(data["range"]["end"])}: {total:,} contributions '
+              f'GitHub activity over the last 12 months: {total:,} contributions '
               f'on {active} active days. Current streak {cur} days, longest {longest} days, best day {best["count"]} '
               f'contributions on {day(best["date"])}. Below, a calendar of daily contributions.')
     doc.rule(0)
     doc.label_("Activity", 0, 35)
-    doc.label_(f'{day(data["range"]["start"])} — {day(data["range"]["end"])}', W, 35, "end")
+    doc.label_("Last 12 months", W, 35, "end")
 
     # headline figures, on the same five columns as the stack
     tiles = [(f"{total:,}", "", "Contributions"), (str(active), "", "Active days"),
@@ -226,8 +220,6 @@ def activity(theme):
         doc.label_(name, 0, top + ri * step + cell * 0.5 + 3.5, size=10)
 
     base = top + 7 * step + 22
-    stamp = data.get("generated_at") or data["range"]["end"]
-    doc.label_(f"Updated {day(stamp)}", left, base, size=10)
     lx = W - measure("MORE", 10, "mono", 0.04) - 8 - len(steps) * (cell + gap)
     doc.label_("Less", lx - 8, base, "end", size=10)
     for i, op in enumerate(steps):
