@@ -32,7 +32,7 @@ LINKS = [
 # (label, [(title, detail, meta)])
 PROFILE = [
     ("Now", [("AI Engineer, Array Education", "End-to-end AI video studio for career content", "Since 2026")]),
-    ("Previously", [("NAWKOUT", "AI-powered CEO CRM, taken from concept to production", ""),
+    ("Previously", [("NAWKOUT", "AI-powered CEO CRM, from concept to production", ""),
                     ("AskGuru.ai", "Chatbot architecture and UI/UX", "")]),
     ("Building", [("Gemini-Supermemory, MacClaw", "", "")]),
     ("Focus", [("Agentic systems, AI products, web platforms", "", "")]),
