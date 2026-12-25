@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Render data/contributions.json as a self-contained, animated GitHub-style
-contribution heatmap SVG (contrib-heatmap.svg).
+contribution heatmap SVG (assets/contrib-heatmap.svg).
 
 53 weeks x 7 days of rounded boxes inside a dark terminal window. Boxes reveal
 once with a diagonal cascade (CSS keyframes inside the SVG -- GitHub renders
@@ -17,9 +17,9 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 IN_PATH = os.path.join(HERE, "..", "data", "contributions.json")
-OUT_PATH = os.path.join(HERE, "..", "contrib-heatmap.svg")
+OUT_PATH = os.path.join(HERE, "..", "assets", "contrib-heatmap.svg")
 
-# Shared terminal theme (keep in sync with make_info_card.py / make_wordmark_svg.py)
+# Shared terminal theme (keep in sync with term.py)
 BG = "#0d1117"
 BG2 = "#131a24"
 FRAME = "#30363d"

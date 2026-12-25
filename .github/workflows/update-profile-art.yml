@@ -1,9 +1,9 @@
 name: Update profile art
 
-# Refreshes contrib-heatmap.svg from real contribution data.
+# Refreshes assets/contrib-heatmap.svg from real contribution data.
 # Runs daily, on every push to main, and on demand (Actions tab -> Run workflow).
-# wordmark.svg and info-card.svg are static: regenerate them locally after
-# editing scripts/make_wordmark_svg.py or scripts/make_info_card.py.
+# The other SVGs in assets/ are static: regenerate them locally after editing
+# the matching scripts/make_*.py (see the comment at the top of README.md).
 
 "on":
   schedule:
@@ -42,4 +42,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: refresh contribution graph [skip ci]"
-          file_pattern: "data/contributions.json contrib-heatmap.svg"
+          file_pattern: "data/contributions.json assets/contrib-heatmap.svg"
