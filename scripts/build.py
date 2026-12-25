@@ -5,7 +5,7 @@ Build every image in the README, in a light and a dark version, into assets/.
     python scripts/build.py              # everything
     python scripts/build.py activity     # just one section (the daily workflow does this)
 
-Sections, top to bottom: header, links, plate, profile, stack, activity.
+Sections, top to bottom: header, links, plate, work, profile, stack, activity.
 All the copy lives in the block below; change it and re-run. The two portraits
 come from data/ascii/ (see photo_to_ascii.py) and the activity figures from
 data/contributions.json (see fetch_contributions.py).
@@ -29,12 +29,18 @@ LINKS = [
     ("link-call", "Book a call", False),
 ]
 
+# What I am building right now: (heading, note on the right, [(product, what it is, status)])
+WORK = ("Now at Array Education", "AI Engineer, since 2026", [
+    ("Video Studio", "End-to-end AI video studio for career content", ""),
+    ("Lesson Studio", "Agentic AI video generator and editor", ""),
+    ("CareerSims 3D", "3D career simulation games", "In development"),
+])
+
 # (label, [(title, detail, meta)])
 PROFILE = [
-    ("Now", [("AI Engineer, Array Education", "End-to-end AI video studio for career content", "Since 2026")]),
     ("Previously", [("NAWKOUT", "AI-powered CEO CRM, from concept to production", ""),
                     ("AskGuru.ai", "Chatbot architecture and UI/UX", "")]),
-    ("Building", [("Gemini-Supermemory, MacClaw", "", "")]),
+    ("Open source", [("Gemini-Supermemory, MacClaw", "", "")]),
     ("Focus", [("Agentic systems, AI products, web platforms", "", "")]),
 ]
 
@@ -103,6 +109,28 @@ def plate(theme):
                             "mountains behind, printed entirely in text characters.")
     doc.h = round(characters(doc, grid, 0, 0, W, resolve=1.1) + 4)
     return {"plate": doc}
+
+
+def work(theme):
+    heading, note, rows = WORK
+    doc = Doc(W, 10, theme, f"{heading} ({note}). " + " ".join(
+        f"{name}: {what}{', ' + status.lower() if status else ''}." for name, what, status in rows))
+    doc.rule(0)
+    doc.label_(heading, 0, 35)
+    doc.label_(note, W, 35, "end")
+    y, row_h = 58, 54
+    for i, (name, what, status) in enumerate(rows):
+        n = len(doc.body)
+        doc.rule(y)
+        base = y + row_h / 2 + 5.5
+        doc.text(name, 0, base, 16, "medium", tracking=-0.01)
+        doc.text(what, 2 * COL, base, 15, "sans", "sub", tracking=-0.005)     # starts on the third column
+        if status:
+            doc.label_(status, W, base - 1, "end")
+        rise(doc, n, 0.06 * i)
+        y += row_h
+    doc.h = y + 2
+    return {"work": doc}
 
 
 def profile(theme):
@@ -230,7 +258,8 @@ def activity(theme):
     return {"activity": doc}
 
 
-SECTIONS = {"header": header, "links": links, "plate": plate, "profile": profile, "stack": stack, "activity": activity}
+SECTIONS = {"header": header, "links": links, "plate": plate, "work": work, "profile": profile, "stack": stack,
+            "activity": activity}
 
 if __name__ == "__main__":
     wanted = sys.argv[1:] or list(SECTIONS)

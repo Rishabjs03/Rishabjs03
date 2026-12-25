@@ -38,7 +38,7 @@ ACCENT_HUE = (0.0, 0.045)        # hue centre and half-width, in turns: red-oran
 PRESETS = {
     "plate": dict(cols=150, aspect=5 / 3, crop=(0.0, 0.19, 1.0, 0.95),
                   contrast=1.25, lift=1.7, accent=False),
-    "portrait": dict(cols=58, aspect=5 / 3, crop=(0.13, 0.34, 0.87, 0.80),
+    "portrait": dict(cols=58, aspect=5 / 3, crop=(0.13, 0.34, 0.87, 0.69),
                      contrast=2.0, lift=1.3, accent=True),
 }
 

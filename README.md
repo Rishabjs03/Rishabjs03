@@ -25,7 +25,11 @@
 
 <br>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg"><img src="./assets/profile-light.svg" width="860" alt="Now: AI Engineer at Array Education, building an end-to-end AI video studio for career content. Previously: NAWKOUT, an AI-powered CEO CRM from concept to production; AskGuru.ai, chatbot architecture and UI/UX. Building: Gemini-Supermemory and MacClaw. Focus: agentic systems, AI products, web platforms. Beside it, a portrait of Rishab in a conical hat painted with a red butterfly, printed in text characters."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/work-dark.svg"><img src="./assets/work-light.svg" width="860" alt="Now at Array Education, as AI Engineer since 2026. Video Studio: end-to-end AI video studio for career content. Lesson Studio: agentic AI video generator and editor. CareerSims 3D: 3D career simulation games, in development."></picture>
+
+<br>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg"><img src="./assets/profile-light.svg" width="860" alt="Previously: NAWKOUT, an AI-powered CEO CRM from concept to production; AskGuru.ai, chatbot architecture and UI/UX. Open source: Gemini-Supermemory and MacClaw. Focus: agentic systems, AI products, web platforms. Beside it, a portrait of Rishab in a conical hat painted with a red butterfly, printed in text characters."></picture>
 
 <br>
 
