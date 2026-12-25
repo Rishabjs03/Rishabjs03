@@ -4,8 +4,10 @@ Turn a photo into a character grid and save it as data/ascii/<name>.json for
 build.py to typeset. Only the grid is committed; the photo never enters the
 repo.
 
-Each cell stores a tone from 0 (shadow, left empty) to 9 (highlight, printed
-solid) rather than a character, so the ramp can change without re-shooting.
+Each cell stores a tone rather than a character: one base-36 digit, 0 (shadow,
+left empty) to z (highlight, printed solid). That is finer than the ten
+characters it prints with, which is what lets build.py animate the picture:
+small swings in tone tip cells over to the next character.
 Cells whose colour is close to ACCENT_HUE are flagged separately: they are the
 one place the page uses colour.
 
@@ -22,7 +24,8 @@ import sys
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "ascii")
-LEVELS = 10
+LEVELS = 36                      # tones per cell, stored as one base-36 digit
+DIGITS = "0123456789abcdefghijklmnopqrstuvwxyz"
 ACCENT_HUE = (0.0, 0.045)        # hue centre and half-width, in turns: red-orange
 
 # cols     : characters per row
@@ -84,7 +87,7 @@ def convert(name, path):
             v = (lpx[x, y] / 255) ** o["lift"]
             hh, ss, vv = colorsys.rgb_to_hsv(*(c / 255 for c in spx[x, y]))
             dh = min(abs(hh - ACCENT_HUE[0]), 1 - abs(hh - ACCENT_HUE[0]))
-            trow += str(min(LEVELS - 1, int(v * LEVELS)))
+            trow += DIGITS[min(LEVELS - 1, int(v * LEVELS))]
             mrow.append(o["accent"] and dh < ACCENT_HUE[1] and ss > 0.6 and vv > 0.42)
         tones.append(trow)
         mask.append(mrow)

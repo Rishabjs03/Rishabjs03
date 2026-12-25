@@ -107,7 +107,7 @@ def plate(theme):
     grid = load_grid("plate")
     doc = Doc(W, 10, theme, "A photograph of Rishab standing on a mountain trail with both arms spread wide, "
                             "mountains behind, printed entirely in text characters.")
-    doc.h = round(characters(doc, grid, 0, 0, W, resolve=1.1) + 4)
+    doc.h = round(characters(doc, grid, 0, 0, W) + 4)
     return {"plate": doc}
 
 
@@ -164,7 +164,7 @@ def profile(theme):
     # the portrait hangs in the last two columns
     pw = 2 * COL - 44
     px = W - pw
-    ph = characters(doc, grid, px, pad, pw, resolve=0.9)
+    ph = characters(doc, grid, px, pad, pw)
     doc.h = round(max(left_h, pad + ph + 12))
     return {"profile": doc}
 

@@ -12,6 +12,7 @@ once per theme, so it sits on GitHub's own page colour in light and dark.
 """
 import html
 import json
+import math
 import os
 import random
 
@@ -160,45 +161,65 @@ def load_grid(name):
         return json.load(f)
 
 
-def characters(doc, grid, x, y, width, resolve=0.0):
+def characters(doc, grid, x, y, width, frames=16, beat=0.17):
     """
-    Print a photo_to_ascii grid as live monospace text, `width` px wide.
+    Print a photo_to_ascii grid as live monospace text, `width` px wide, and
+    keep it moving.
 
     Light in the photo is what gets drawn, in both themes: bright areas take
     the dense characters and shadow is left empty. Flipping the ramp for the
     light theme was tried and turns every shadow into a solid slab, so only the
     ink colour changes. textLength pins each row to the same width whatever
-    monospace the viewer has. With resolve > 0 the picture resolves out of
-    noise, row by row, over that many seconds. Returns the height drawn.
+    monospace the viewer has.
+
+    The motion is a slow band of light crossing the picture on a diagonal, with
+    a little grain. SVG text cannot change its characters, so the loop is drawn
+    as `frames` complete pictures and CSS shows one at a time, `beat` seconds
+    each. Stepped on purpose: the image repaints a few times a second rather
+    than sixty. Returns the height drawn.
     """
     t = doc.t
-    cw = width / grid["cols"]
+    cols, rows = grid["cols"], grid["rows"]
+    cw = width / cols
     ch = cw * grid["aspect"]
+    tone = [[int(c, 36) / 36 for c in row] for row in grid["tones"]]
     rng = random.Random(7)
-    rows = []
-    for n, (tones, accent) in enumerate(zip(grid["tones"], grid["accent"])):
-        out, i = [], 0
-        while i < len(tones):
-            j = i
-            while j < len(tones) and accent[j] == accent[i]:
-                j += 1
-            if accent[i] == "1":
-                # the accent always prints solid: it is colour, not tone
-                run = "".join(RAMP[max(6, int(v))] for v in tones[i:j])
-                out.append(f'<tspan fill="{t["accent"]}">{run}</tspan>')
-            else:
-                out.append("".join(RAMP[int(v)] for v in tones[i:j]).replace(" ", NBSP))
-            i = j
-        attrs = f'x="{x:.1f}" y="{y + (n + 0.78) * ch:.1f}" textLength="{width:.1f}" lengthAdjust="spacing"'
-        if resolve:
-            delay = f'style="animation-delay:{n / grid["rows"] * resolve:.2f}s"'
-            noise = "".join(rng.choice(".:-=+*") for _ in tones)
-            rows.append(f'<text class="nz rm" {delay} {attrs} fill="{t["faint"]}">{noise}</text>')
-            rows.append(f'<text class="px" {delay} {attrs}>{"".join(out)}</text>')
+    grain = [[[rng.uniform(-1, 1) for _ in range(cols)] for _ in range(rows)] for _ in range(frames)]
+
+    def level(f, r, c):
+        # two crossing swells so the light never reads as a single bar sweeping by
+        a = math.sin(2 * math.pi * (f / frames - c / 96 - r / 70))
+        b = math.sin(2 * math.pi * (2 * f / frames + c / 61 - r / 43))
+        v = tone[r][c] * (1 + 0.20 * a + 0.07 * b) + 0.022 * grain[f][r][c] * (tone[r][c] > 0.08)
+        return max(0, min(len(RAMP) - 1, int(v * len(RAMP))))
+
+    out = []
+    for f in range(frames):
+        lines = []
+        for r in range(rows):
+            accent, parts, i = grid["accent"][r], [], 0
+            while i < cols:
+                j = i
+                while j < cols and accent[j] == accent[i]:
+                    j += 1
+                if accent[i] == "1":
+                    # the accent always prints solid: it is colour, not tone
+                    run = "".join(RAMP[max(6, level(f, r, c))] for c in range(i, j))
+                    parts.append(f'<tspan fill="{t["accent"]}">{run}</tspan>')
+                else:
+                    parts.append("".join(RAMP[level(f, r, c)] for c in range(i, j)).replace(" ", NBSP))
+                i = j
+            lines.append(f'<text x="{x:.1f}" y="{y + (r + 0.78) * ch:.1f}" textLength="{width:.1f}" '
+                         f'lengthAdjust="spacing">{"".join(parts)}</text>')
+        # Frame 0 is the resting picture. The others are switched off by an
+        # attribute, so they stay off if the CSS never runs or motion is reduced.
+        if frames == 1:
+            out.append("".join(lines))
         else:
-            rows.append(f'<text {attrs}>{"".join(out)}</text>')
-    if resolve:
-        doc.css.append("@keyframes px{from{opacity:0}}.px{animation:px .5s linear both}"
-                       "@keyframes nz{from{opacity:.55}to{opacity:0}}.nz{opacity:0;animation:nz .5s linear both}")
-    doc.add(f'<g font-family="{MONO_STACK}" font-size="{cw / 0.6:.2f}" fill="{t["ink"]}">{"".join(rows)}</g>')
-    return grid["rows"] * ch
+            rest = "" if f == 0 else ' opacity="0"'
+            out.append(f'<g class="fr"{rest} style="animation-delay:{f * beat - frames * beat:.2f}s">{"".join(lines)}</g>')
+    if frames > 1:
+        doc.css.append(f"@keyframes fr{{0%{{opacity:1}}{100 / frames:.3f}%,100%{{opacity:0}}}}"
+                       f".fr{{animation:fr {frames * beat:.2f}s step-end infinite}}")
+    doc.add(f'<g font-family="{MONO_STACK}" font-size="{cw / 0.6:.2f}" fill="{t["ink"]}">{"".join(out)}</g>')
+    return rows * ch
